@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import Icone from "./Icone.astro";
+import logoAzul from "../assets/marca/logo-azul.png";
+import topo from "../assets/marca/topo.png";
+import { url } from "../lib/links";
+
+interface Props { titulo: string; texto?: string }
+const { titulo, texto } = Astro.props;
+
+const menu = [
+  { texto: "Página inicial", href: url("/") },
+  { texto: "Perguntas frequentes", href: url("/perguntas-frequentes") },
+  { texto: "Contatos", href: url("/contatos") },
+];
+const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const ativo = (href: string) => (href.replace(/\/$/, "") || "/") === atual;
+---
+<header class="relative isolate overflow-hidden bg-marinho text-white">
+  <Image src={topo} alt="" widths={[600, 1200, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover object-[70%_center] opacity-70" />
+  <div class="mx-auto max-w-6xl px-4 pt-4">
+    <nav aria-label="Menu principal" class="relative flex items-center justify-between gap-4 rounded-2xl bg-white px-4 py-2 text-texto shadow-lg shadow-black/10 sm:px-6">
+      <a href={url("/")} class="flex min-h-11 items-center" aria-label="Portal do Cliente Alpha Vending, página inicial">
+        <Image src={logoAzul} alt="Alpha Vending Machine" width={150} densities={[1, 2]} class="h-auto w-32 sm:w-40" />
+      </a>
+      <ul class="hidden items-center gap-1 md:flex">
+        {menu.map((item) => (
+          <li>
+            <a href={item.href} aria-current={ativo(item.href) ? "page" : undefined} class="flex min-h-11 items-center rounded-full px-4 font-medium hover:text-azul aria-[current=page]:text-azul aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">
+              {item.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <details class="group md:hidden">
+        <summary class="grid size-11 cursor-pointer place-items-center rounded-full text-azul hover:bg-bloco" aria-label="Abrir menu">
+          <Icone nome="menu" class="size-6 group-open:hidden" />
+          <Icone nome="fechar" class="hidden size-6 group-open:block" />
+        </summary>
+        <ul class="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-white py-2 shadow-xl shadow-black/15">
+          {menu.map((item) => (
+            <li>
+              <a href={item.href} aria-current={ativo(item.href) ? "page" : undefined} class="flex min-h-12 items-center px-6 text-lg font-medium hover:bg-bloco aria-[current=page]:text-azul">
+                {item.texto}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+    <div class="max-w-2xl pt-8 pb-16 sm:pt-12 sm:pb-24">
+      <h1 class="text-2xl leading-tight font-bold sm:text-4xl">{titulo}</h1>
+      {texto && <p class="mt-3 text-base text-white/90 sm:text-lg">{texto}</p>}
+      <slot />
+    </div>
+  </div>
+  <!-- Onda única na base do topo -->
+  <svg class="absolute inset-x-0 bottom-0 h-8 w-full text-white sm:h-14" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 48C240 8 480 8 720 36s480 44 720 4v40H0z" />
+  </svg>
+</header>

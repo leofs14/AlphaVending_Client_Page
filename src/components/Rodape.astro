@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import Icone from "./Icone.astro";
+import logoBranco from "../assets/marca/logo-b.png";
+import { maquinas } from "../data/maquinas";
+import { contatos } from "../data/contatos";
+import { url, whatsapp, msgSuporte } from "../lib/links";
+---
+<footer class="bg-azul text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href={url("/")} class="inline-flex min-h-11 items-center" aria-label="Portal do Cliente Alpha Vending, página inicial">
+        <Image src={logoBranco} alt="Alpha Vending Machine" width={180} densities={[1, 2]} class="h-auto w-44" />
+      </a>
+      <p class="mt-3 text-sm text-white/85">Portal do Cliente: área de pós-venda para quem já tem uma máquina Alpha/Lerke.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <h2 class="font-titulo font-bold">Portal</h2>
+      <ul class="mt-3 space-y-1">
+        <li><a class="inline-flex min-h-11 items-center hover:underline" href={url("/")}>Página inicial</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:underline" href={url("/perguntas-frequentes")}>Perguntas frequentes</a></li>
+        <li><a class="inline-flex min-h-11 items-center hover:underline" href={url("/contatos")}>Contatos</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Modelos">
+      <h2 class="font-titulo font-bold">Modelos</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-x-4 sm:grid-cols-1">
+        {maquinas.map((m) => (
+          <li><a class="inline-flex min-h-11 items-center hover:underline" href={url(`/maquinas/${m.slug}`)}>{m.nome}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-titulo font-bold">Contatos</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="inline-flex min-h-11 items-center gap-2 hover:underline" href={whatsapp(msgSuporte())} target="_blank" rel="noopener"><Icone nome="whatsapp" /> WhatsApp {contatos.whatsapp.texto}</a></li>
+        <li><a class="inline-flex min-h-11 items-center gap-2 hover:underline" href={contatos.telefone.href}><Icone nome="telefone" /> {contatos.telefone.texto}</a></li>
+        <li><a class="inline-flex min-h-11 items-center gap-2 break-all hover:underline" href={contatos.email.href}><Icone nome="email" /> {contatos.email.texto}</a></li>
+        <li><a class="inline-flex min-h-11 items-start gap-2 py-2 hover:underline" href={contatos.endereco.href} target="_blank" rel="noopener"><Icone nome="local" class="size-5 shrink-0" /> {contatos.endereco.texto}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/20">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 pr-20 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <a class="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline" href={contatos.siteAlpha} target="_blank" rel="noopener">Ir para o site da Alpha Vending <Icone nome="externo" class="size-4" /></a>
+      <a class="inline-flex min-h-11 items-center hover:underline" href={contatos.politicaPrivacidade} target="_blank" rel="noopener">Política de privacidade</a>
+    </div>
+  </div>
+</footer>

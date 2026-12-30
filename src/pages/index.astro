@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Topo from "../components/Topo.astro";
+import CardsMaquinas from "../components/CardsMaquinas.astro";
+import Ajuda from "../components/Ajuda.astro";
+---
+<Base titulo="Portal do Cliente" descricao="Área de pós-venda da Alpha Vending: manual, gabarito, etiqueta elétrica, primeiros passos e suporte técnico da sua máquina Alpha/Lerke.">
+  <Topo slot="topo" titulo="Bem-vindo à área de pós-venda da Alpha Vending!" texto="Aqui você poderá consultar tudo sobre sua máquina Alpha/Lerke." />
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-14 sm:pt-10" aria-labelledby="modelos">
+    <h2 id="modelos" class="sr-only">Modelos</h2>
+    <p class="mb-6 max-w-2xl text-lg">Clique abaixo no modelo que deseja consultar. O modelo da sua máquina está na sua nota fiscal.</p>
+    <CardsMaquinas />
+  </section>
+  <Ajuda />
+</Base>

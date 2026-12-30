@@ -1,0 +1,15 @@
+---
+import Icone from "./Icone.astro";
+import { whatsapp, msgSuporte } from "../lib/links";
+interface Props { modelo?: string; titulo?: string; botao?: string }
+const { modelo, titulo = "Precisa de ajuda?", botao = "Falar com o time técnico" } = Astro.props;
+---
+<section class="bg-bloco">
+  <div class="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="titulo-secao">{titulo}</h2>
+      <p class="mt-1 text-suave">Nosso time técnico atende pelo WhatsApp.</p>
+    </div>
+    <a class="botao-whats" href={whatsapp(msgSuporte(modelo))} target="_blank" rel="noopener"><Icone nome="whatsapp" /> {botao}</a>
+  </div>
+</section>

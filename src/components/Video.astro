@@ -1,0 +1,33 @@
+---
+import Icone from "./Icone.astro";
+import { whatsapp, msgSuporte } from "../lib/links";
+interface Props { id: string | null; titulo: string; modelo?: string }
+const { id, titulo, modelo } = Astro.props;
+---
+{id ? (
+  <div class="video mt-4 aspect-video overflow-hidden rounded-xl bg-marinho" data-id={id}>
+    <button type="button" class="group relative grid size-full place-items-center text-white" aria-label={`Assistir ao vídeo: ${titulo}`}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" class="absolute inset-0 size-full object-cover opacity-80" />
+      <span class="relative grid size-16 place-items-center rounded-full bg-azul shadow-lg group-hover:bg-azul-claro"><Icone nome="play" class="size-7" /></span>
+    </button>
+  </div>
+) : (
+  <p class="mt-3 rounded-lg border border-dashed border-black/20 px-4 py-3 text-sm text-suave">
+    Vídeo em breve. Enquanto isso, <a class="link" href={whatsapp(msgSuporte(modelo))} target="_blank" rel="noopener">fale com o time técnico</a>.
+  </p>
+)}
+
+<script>
+  // Só carrega o YouTube depois do clique.
+  document.querySelectorAll<HTMLElement>(".video").forEach((caixa) => {
+    caixa.querySelector("button")?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${caixa.dataset.id}?autoplay=1`;
+      iframe.title = caixa.querySelector("button")?.getAttribute("aria-label") ?? "Vídeo";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.className = "size-full";
+      caixa.replaceChildren(iframe);
+    });
+  });
+</script>

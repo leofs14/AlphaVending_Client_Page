@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Topo from "../components/Topo.astro";
+import Passo from "../components/Passo.astro";
+import Ajuda from "../components/Ajuda.astro";
+import Icone from "../components/Icone.astro";
+import { passos } from "../data/primeiros-passos";
+import { faqSobreMaquina } from "../data/faq";
+
+const pergunta = "flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-4 font-semibold hover:text-azul";
+const caixa = "rounded-2xl border border-black/10 bg-white open:shadow-sm";
+---
+<Base titulo="Perguntas frequentes" descricao="Dúvidas comuns sobre instalação, primeiros passos, pagamento, garantia e consumo de energia das máquinas Alpha Vending.">
+  <Topo slot="topo" titulo="Perguntas frequentes" texto="Respostas rápidas sobre instalação e uso da sua máquina." />
+  <div class="mx-auto max-w-3xl space-y-12 px-4 pt-4 pb-14 sm:pt-8">
+    <section aria-labelledby="g-instalacao">
+      <h2 id="g-instalacao" class="titulo-secao">Instalação e primeiros passos</h2>
+      <div class="mt-5 space-y-3">
+        {passos.map((p) => (
+          <details id={p.id} class={caixa}>
+            <summary class={pergunta}>{p.titulo}<Icone nome="seta" class="seta size-5 shrink-0 text-azul transition-transform" /></summary>
+            <div class="px-5 pb-5"><Passo passo={p} /></div>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section aria-labelledby="g-maquina">
+      <h2 id="g-maquina" class="titulo-secao">Sobre a máquina</h2>
+      <div class="mt-5 space-y-3">
+        {faqSobreMaquina.map((f) => (
+          <details class={caixa}>
+            <summary class={pergunta}>{f.pergunta}<Icone nome="seta" class="seta size-5 shrink-0 text-azul transition-transform" /></summary>
+            <p class="px-5 pb-5 leading-relaxed">{f.resposta}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+  <Ajuda titulo="Não encontrou sua dúvida?" />
+</Base>

@@ -1,0 +1,25 @@
+---
+import { Picture } from "astro:assets";
+import { maquinas } from "../data/maquinas";
+import { url } from "../lib/links";
+---
+<ul class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+  {maquinas.map((m, i) => (
+    <li>
+      <a href={url(`/maquinas/${m.slug}`)} class="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-lg focus-visible:shadow-lg">
+        <Picture
+          src={m.foto}
+          formats={["avif", "webp"]}
+          widths={[160, 240, 360]}
+          sizes="(min-width: 1024px) 300px, 45vw"
+          alt={`Foto da máquina ${m.nome}`}
+          loading={i < 2 ? "eager" : "lazy"}
+          class="h-44 w-full bg-white object-contain p-3 sm:h-64"
+        />
+        <span class="mt-auto flex min-h-12 items-center justify-center bg-azul px-2 py-3 text-center font-titulo font-bold text-white group-hover:bg-[#0b4f90] sm:text-lg">
+          {m.nome}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

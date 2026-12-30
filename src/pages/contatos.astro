@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Topo from "../components/Topo.astro";
+import Icone from "../components/Icone.astro";
+import { contatos } from "../data/contatos";
+import { whatsapp, msgSuporte } from "../lib/links";
+
+const cards = [
+  { titulo: "WhatsApp", texto: contatos.whatsapp.texto, href: whatsapp(msgSuporte()), icone: "whatsapp", externo: true, acao: "Abrir conversa" },
+  { titulo: "Telefone", texto: contatos.telefone.texto, href: contatos.telefone.href, icone: "telefone", externo: false, acao: "Ligar" },
+  { titulo: "E-mail", texto: contatos.email.texto, href: contatos.email.href, icone: "email", externo: false, acao: "Enviar e-mail" },
+  { titulo: "Instagram", texto: contatos.instagram.texto, href: contatos.instagram.href, icone: "instagram", externo: true, acao: "Ver perfil" },
+  { titulo: "Endereço", texto: contatos.endereco.texto, href: contatos.endereco.href, icone: "local", externo: true, acao: "Ver no mapa" },
+] as const;
+---
+<Base titulo="Contatos" descricao="Fale com o time técnico da Alpha Vending por WhatsApp, telefone, e-mail ou Instagram.">
+  <Topo slot="topo" titulo="Contatos" texto="Fale com o time técnico da Alpha Vending." />
+  <section class="mx-auto max-w-6xl px-4 pt-4 pb-14 sm:pt-8" aria-label="Formas de contato">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c, i) => (
+        <li class:list={["min-w-0", i === 4 && "sm:col-span-2 lg:col-span-1"]}>
+          <a href={c.href} target={c.externo ? "_blank" : undefined} rel={c.externo ? "noopener" : undefined}
+             class:list={["flex h-full items-start gap-4 rounded-2xl border p-5 transition-shadow hover:shadow-lg", i === 0 ? "border-whats bg-whats text-white" : "border-black/10 bg-white"]}>
+            <span class:list={["grid size-12 shrink-0 place-items-center rounded-full", i === 0 ? "bg-white/15" : "bg-bloco text-azul"]}><Icone nome={c.icone} class="size-6" /></span>
+            <span class="flex min-w-0 flex-col">
+              <span class="font-titulo text-lg font-bold">{c.titulo}</span>
+              <span class="[overflow-wrap:anywhere]">{c.texto}</span>
+              <span class:list={["mt-2 text-sm font-semibold underline underline-offset-4", i !== 0 && "text-azul"]}>{c.acao}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

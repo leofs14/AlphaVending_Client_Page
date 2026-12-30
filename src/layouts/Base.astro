@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import Rodape from "../components/Rodape.astro";
+import Icone from "../components/Icone.astro";
+import topo from "../assets/marca/topo.png";
+import { url, whatsapp, msgSuporte } from "../lib/links";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Nome do modelo, para a mensagem do WhatsApp. */
+  modelo?: string;
+}
+const { titulo, descricao, modelo } = Astro.props;
+const tituloCompleto = titulo === "Portal do Cliente" ? "Portal do Cliente | Alpha Vending" : `${titulo} | Portal do Cliente Alpha Vending`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: topo, width: 1200, height: 630, fit: "cover", format: "jpg" });
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={url("/favicon.png")} />
+    <link rel="apple-touch-icon" href={url("/favicon.png")} />
+    <link rel="sitemap" href={url("/sitemap-index.xml")} />
+    <meta name="theme-color" content="#063062" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Portal do Cliente Alpha Vending" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#conteudo" class="sr-only z-50 rounded bg-white px-4 py-3 font-semibold text-azul focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Pular para o conteúdo</a>
+    <slot name="topo" />
+    <main id="conteudo" class="flex-1">
+      <slot />
+    </main>
+    <Rodape />
+    <a
+      href={whatsapp(msgSuporte(modelo))}
+      target="_blank"
+      rel="noopener"
+      class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-whats text-white shadow-lg shadow-black/20 transition-colors hover:bg-[#166534]"
+      aria-label={modelo ? `Falar com o time técnico pelo WhatsApp sobre a ${modelo}` : "Falar com o time técnico pelo WhatsApp"}
+    >
+      <Icone nome="whatsapp" class="size-7" />
+    </a>
+  </body>
+</html>

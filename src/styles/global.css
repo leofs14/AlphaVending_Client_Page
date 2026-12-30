@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
+
+/* Cores tiradas do CSS do site atual (style.min.css); o marinho vem da imagem do topo. */
+@theme {
+  --color-azul: #0e5fac;
+  --color-azul-claro: #009ef3;
+  --color-marinho: #063062;
+  --color-bloco: #f2f4f6;
+  --color-texto: #333333;
+  --color-suave: #55555f;
+  --color-whats: #15803d;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-titulo: "Montserrat Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-texto antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-titulo text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-azul-claro);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 1rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .botao {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold text-white transition-[filter];
+    background-image: linear-gradient(90deg, var(--color-azul-claro), var(--color-azul) 45%);
+  }
+  .botao:hover { filter: brightness(1.08); }
+  .botao-whats {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-whats px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-[#166534];
+  }
+  .link {
+    @apply font-medium text-azul underline decoration-azul/30 underline-offset-4 hover:decoration-azul;
+  }
+  .titulo-secao {
+    @apply text-2xl font-bold text-azul sm:text-3xl;
+  }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .seta { transform: rotate(180deg); }

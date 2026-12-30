@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Topo from "../components/Topo.astro";
+import CardsMaquinas from "../components/CardsMaquinas.astro";
+---
+<Base titulo="Página não encontrada" descricao="Esta página não existe. Escolha o modelo da sua máquina para continuar.">
+  <Topo slot="topo" titulo="Página não encontrada" texto="O endereço pode ter mudado. Escolha abaixo o modelo da sua máquina." />
+  <section class="mx-auto max-w-6xl px-4 pt-4 pb-14 sm:pt-8" aria-label="Modelos">
+    <CardsMaquinas />
+  </section>
+</Base>

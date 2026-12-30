@@ -1,0 +1,156 @@
+---
+import { Picture, Image, getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Topo from "../../components/Topo.astro";
+import Passo from "../../components/Passo.astro";
+import Ajuda from "../../components/Ajuda.astro";
+import Icone from "../../components/Icone.astro";
+import { maquinas, specsComuns, type Maquina } from "../../data/maquinas";
+import { passos } from "../../data/primeiros-passos";
+import { documentosDa } from "../../lib/documentos";
+import icCapacidade from "../../assets/icones/capacidade.png";
+import icConfiguracao from "../../assets/icones/configuracao.png";
+import icTela from "../../assets/icones/tela.png";
+import icTensao from "../../assets/icones/tensao.png";
+import icTemperatura from "../../assets/icones/temperatura.png";
+import icPagamento from "../../assets/icones/pagamento.png";
+import icPeso from "../../assets/icones/peso.png";
+import icDimensoes from "../../assets/icones/dimensoes.png";
+
+export function getStaticPaths() {
+  return maquinas.map((maquina) => ({ params: { slug: maquina.slug }, props: { maquina } }));
+}
+
+const { maquina } = Astro.props as { maquina: Maquina };
+const { specs, guiaMolas } = maquina;
+
+const especificacoes = [
+  { rotulo: "Capacidade", valor: specs.capacidade, icone: icCapacidade },
+  { rotulo: "Configuração", valor: specs.configuracao, icone: icConfiguracao },
+  { rotulo: "Tela", valor: specs.tela, icone: icTela },
+  { rotulo: "Tensão", valor: specsComuns.tensao, icone: icTensao },
+  { rotulo: "Temperatura", valor: specsComuns.temperatura, icone: icTemperatura },
+  { rotulo: "Formas de pagamento", valor: specsComuns.pagamento, icone: icPagamento },
+  { rotulo: "Peso", valor: specs.peso, icone: icPeso },
+  { rotulo: "Dimensões (A × L × P)", valor: specs.dimensoes, icone: icDimensoes },
+];
+
+const atalhos = [
+  { href: "#documentos", texto: "Documentos" },
+  { href: "#primeiros-passos", texto: "Primeiros passos" },
+  { href: "#especificacoes", texto: "Especificações" },
+  ...(guiaMolas ? [{ href: "#guia-de-molas", texto: "Guia de molas" }] : []),
+];
+
+const molasGrande = guiaMolas ? await getImage({ src: guiaMolas.imagem, format: "webp", quality: 85 }) : null;
+---
+<Base titulo={`${maquina.nome}: manual e primeiros passos`} descricao={`Manual, gabarito, etiqueta elétrica, primeiros passos e especificações da vending machine ${maquina.nome} da Alpha Vending.`} modelo={maquina.nome}>
+  <Topo slot="topo" titulo={maquina.nome} texto="Documentos, primeiros passos e especificações da sua máquina." />
+
+  <section class="mx-auto grid max-w-6xl gap-6 px-4 pt-4 pb-12 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 sm:pt-8" aria-label="Resumo">
+    <div class="rounded-2xl border border-black/10 bg-white p-4">
+      <Picture src={maquina.foto} formats={["avif", "webp"]} widths={[240, 400, 600]} sizes="(min-width: 640px) 40vw, 90vw" alt={`Foto da máquina ${maquina.nome}`} loading="eager" class="mx-auto h-64 w-full object-contain sm:h-96" />
+    </div>
+    <div class="flex flex-col gap-8">
+      <nav aria-label="Nesta página">
+        <h2 class="text-sm font-semibold text-suave">Nesta página</h2>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {atalhos.map((a) => (
+            <li><a href={a.href} class="inline-flex min-h-11 items-center rounded-full border border-azul/30 px-4 font-medium text-azul hover:bg-azul hover:text-white">{a.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div id="documentos">
+        <h2 class="titulo-secao">Documentos da máquina</h2>
+        <ul class="mt-4 grid gap-3">
+          {documentosDa(maquina).map((d) => (
+            <li>
+              <a href={d.href} target="_blank" rel="noopener" class:list={["flex min-h-16 items-center gap-4 rounded-2xl px-5 py-3 font-semibold", d.disponivel ? "botao justify-start! text-lg" : "border-2 border-dashed border-azul/40 bg-bloco text-azul hover:border-azul"]}>
+                <Icone nome={d.disponivel ? "documento" : "whatsapp"} class="size-6 shrink-0" />
+                <span class="flex flex-col">
+                  <span>{d.disponivel ? d.nome : d.texto}</span>
+                  <span class="text-sm font-normal opacity-85">{d.disponivel ? "Abre o PDF em nova aba" : `${d.nome} ainda não disponível aqui; pedimos pelo WhatsApp`}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="primeiros-passos" class="bg-bloco">
+    <div class="mx-auto max-w-3xl px-4 py-12">
+      <h2 class="titulo-secao">Primeiros passos</h2>
+      <ol class="mt-6 space-y-4">
+        {passos.map((p, i) => (
+          <li id={p.id} class="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
+            <h3 class="flex items-start gap-3 text-lg font-bold text-azul">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-azul text-base text-white" aria-hidden="true">{i + 1}</span>
+              <span class="pt-0.5"><span class="sr-only">Passo {i + 1}: </span>{p.titulo}</span>
+            </h3>
+            <div class="mt-3 sm:pl-11"><Passo passo={p} maquina={maquina} /></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="especificacoes" class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="titulo-secao">Especificações</h2>
+    <dl class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {especificacoes.map((e) => (
+        <div class="flex items-center gap-4 rounded-xl border border-black/10 bg-white p-4">
+          <Image src={e.icone} alt="" width={40} height={40} class="size-10 shrink-0" />
+          <div>
+            <dt class="font-titulo text-sm font-bold text-azul">{e.rotulo}</dt>
+            <dd class="text-suave">{e.valor}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  {guiaMolas && molasGrande && (
+    <section id="guia-de-molas" class="bg-bloco">
+      <div class="mx-auto max-w-6xl px-4 py-12">
+        <h2 class="titulo-secao">Guia de molas</h2>
+        <p class="mt-2 text-suave">Qual mola usar para cada tipo de produto.</p>
+        <a href={molasGrande.src} target="_blank" rel="noopener" class="group mt-6 block overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <Picture src={guiaMolas.imagem} formats={["avif", "webp"]} widths={[480, 800, 1331]} sizes="(min-width: 1152px) 1120px, 95vw" alt={`Guia de compatibilidade de molas da ${maquina.nome}. Os mesmos dados estão na tabela abaixo.`} class="h-auto w-full" />
+          <span class="flex min-h-11 items-center justify-center gap-2 border-t border-black/10 py-2 font-semibold text-azul group-hover:underline">
+            <Icone nome="ampliar" /> Ampliar imagem
+          </span>
+        </a>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <table class="w-full text-left text-sm sm:text-base">
+            <caption class="sr-only">Guia de molas em texto</caption>
+            <thead class="bg-azul text-white">
+              <tr>
+                <th scope="col" class="px-3 py-3 sm:px-5">Mola</th>
+                <th scope="col" class="px-3 py-3 sm:px-5">Cabem</th>
+                <th scope="col" class="px-3 py-3 sm:px-5">Diâmetro</th>
+                <th scope="col" class="px-3 py-3 sm:px-5">Altura máx.</th>
+              </tr>
+            </thead>
+            {guiaMolas.linhas.map((l) => (
+              <tbody class="border-t border-black/10">
+                <tr>
+                  <th scope="row" class="px-3 pt-3 font-titulo font-bold text-azul sm:px-5">{l.mola}</th>
+                  <td class="px-3 pt-3 sm:px-5">{l.mercadorias} itens</td>
+                  <td class="px-3 pt-3 sm:px-5">{l.diametro}</td>
+                  <td class="px-3 pt-3 sm:px-5">{l.alturaMaxima}</td>
+                </tr>
+                <tr>
+                  <td colspan="4" class="px-3 pt-1 pb-3 text-suave sm:px-5">{l.exemplos}</td>
+                </tr>
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Ajuda modelo={maquina.nome} titulo={`Dúvidas sobre a ${maquina.nome}?`} />
+</Base>

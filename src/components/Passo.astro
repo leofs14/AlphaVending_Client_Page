@@ -1,0 +1,51 @@
+---
+import Icone from "./Icone.astro";
+import Video from "./Video.astro";
+import type { Passo } from "../data/primeiros-passos";
+import { specsComuns, type Maquina } from "../data/maquinas";
+import { videos } from "../data/videos";
+import { documentosDa } from "../lib/documentos";
+import { url, whatsapp, msgSolicitar } from "../lib/links";
+
+/** Conteúdo de um passo. Usado nas páginas de máquina (com `maquina`) e no FAQ (sem). */
+interface Props { passo: Passo; maquina?: Maquina }
+const { passo, maquina } = Astro.props;
+const idVideo = passo.video ? videos[passo.video] : null;
+const texto = idVideo && passo.textoComVideo ? [passo.textoComVideo] : passo.texto;
+---
+<div class="space-y-3 leading-relaxed">
+  {texto.map((t) => <p>{t}</p>)}
+
+  {passo.id === "antes-de-ligar" && (
+    <>
+      <p class="flex items-center gap-3 rounded-xl border-2 border-azul bg-white px-4 py-3 font-titulo text-lg font-bold text-azul">
+        <Icone nome="raio" class="size-6 shrink-0" />
+        <span>Tensão{maquina ? ` da ${maquina.nome}` : " de todos os modelos"}: {specsComuns.tensao}</span>
+      </p>
+      {maquina ? (
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {documentosDa(maquina).map((d) => (
+            <li><a class="link inline-flex min-h-11 items-center" href={d.href} target="_blank" rel="noopener">{d.disponivel ? `${d.nome} (PDF)` : d.texto}</a></li>
+          ))}
+        </ul>
+      ) : (
+        <p>O manual, o gabarito e a etiqueta elétrica ficam na <a class="link" href={url("/")}>página do seu modelo</a>.</p>
+      )}
+    </>
+  )}
+
+  {passo.ios && (
+    <ul class="space-y-3">
+      <li><strong>iOS:</strong> {passo.ios}</li>
+      <li class="flex flex-col items-start gap-2">
+        <span><strong>Android:</strong> {passo.android}</span>
+        <a class="botao-whats min-h-11 px-5 py-2 text-sm" href={whatsapp(msgSolicitar("o APK do app Lerke Vending", maquina?.nome))} target="_blank" rel="noopener">
+          <Icone nome="whatsapp" /> Solicitar APK
+        </a>
+      </li>
+    </ul>
+  )}
+  {passo.depois && <p>{passo.depois}</p>}
+
+  {passo.video && <Video id={idVideo} titulo={passo.titulo} modelo={maquina?.nome} />}
+</div>
